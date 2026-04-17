@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>кешірші өтініш</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffb6c1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border: 5px solid white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #8b0000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="photo.jpg" alt="Фото Махи">
+        
+        <h1>Маха кешірші өтініш</h1>
+        <p>Кешіресің ба?</p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Кешіремін</button>
+            <button id="noBtn" onclick="shrinkNo()">Кешірмеймін</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 18;
+        let noSize = 18;
+        let paddingYesH = 15;
+        let paddingYesW = 30;
+
+        function shrinkNo() {
+            noSize -= 2;
+            if (noSize < 4) {
+                document.getElementById('noBtn').style.display = 'none';
+            } else {
+                document.getElementById('noBtn').style.fontSize = noSize + "px";
+                document.getElementById('noBtn').style.padding = (noSize / 1.2) + "px " + (noSize * 1.5) + "px";
+            }
+
+            yesSize += 20;
+            paddingYesH += 10;
+            paddingYesW += 20;
+            
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = paddingYesH + "px " + paddingYesW + "px";
+            
+            if (yesSize > 100) {
+                yesBtn.style.position = "fixed";
+                yesBtn.style.top = "50%";
+                yesBtn.style.left = "50%";
+                yesBtn.style.transform = "translate(-50%, -50%)";
+            }
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <h1 style="font-size: 50px;">Рахмет! ❤️</h1>
+                <p style="font-size: 30px;">Енді бәрі жақсы болады!</p>
+            `;
+            document.body.style.backgroundColor = "#ff69b4";
+        }
+    </script>
+
+</body>
+</html>
